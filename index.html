@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compagnon Hunt: Showdown</title>
-<meta name="claude:search" content="Compagnon de jeu pour Hunt: Showdown 1896, avec un arsenal consultable (armes, outils, consommables, talents, prix, stats et déblocages), à garder ouvert sur téléphone ou navigateur pendant une partie. Un onglet Cartes offre une carte zoomable où placer lieux, spawns et repères, sur un fond schématique ou sa propre capture, et liste les seize lieux de chaque carte avec leurs particularités, les repaires de boss et les points d'apparition, et un onglet Boss détaille faiblesses, résistances, phases et tactiques. Style sombre de western horrifique, rouge sang sur vert de bayou.">
+<meta name="claude:search" content="Compagnon de jeu pour Hunt: Showdown 1896, avec un arsenal consultable (armes, outils, consommables, talents, prix, stats et déblocages), à garder ouvert sur téléphone ou navigateur pendant une partie. Une page d'accueil donne accès à chaque page. Un onglet Cartes offre une carte zoomable où placer lieux, spawns et repères, sur un fond schématique ou sa propre capture, et liste les seize lieux de chaque carte avec leurs particularités, les repaires de boss et les points d'apparition, et un onglet Boss détaille faiblesses, résistances, phases et tactiques. Style sombre de western horrifique, rouge sang sur vert de bayou.">
 <style>
 /* Polices hébergées ici (dossier fonts), rien n'est chargé chez Google */
 @font-face{font-family:"Rye";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rye.woff2) format("woff2")}
@@ -129,22 +129,43 @@ select{font:16px "Source Sans 3",sans-serif;padding:10px;min-height:44px;border-
 .disc h3{font-size:18px;margin-bottom:6px}
 .disc p{margin:6px 0;color:var(--mute);font-size:14px}
 .disc b{color:var(--ink)}
+.home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 24px}
+.home button{display:flex;flex-direction:column;padding:0;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.home button:active{border-color:var(--gold)}
+.hv{display:flex;align-items:center;justify-content:center;gap:12px;height:180px;width:100%;padding:12px;background:radial-gradient(ellipse at center,#2c3f34,#0e1612 75%)}
+.hv .hi{width:84px;height:84px;flex:none}
+.hv.hm{background:#0e1612 url(maps/stillwater.jpg) center/cover}
+.hv>img{width:100%;height:100%;object-fit:contain}
+.ht{padding:14px 16px 16px}
+.ht b{display:block;font-family:Rye,Georgia,serif;font-weight:400;font-size:26px;line-height:1.1;color:var(--gold);margin-bottom:6px}
+.ht span{display:block;line-height:1.4}
+.at-home .top{padding-bottom:12px}
+@media(max-width:760px){.home{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:0}.hv{height:92px}.hv .hi{width:68px;height:68px}.ht{padding:10px 14px 12px}.ht b{font-size:24px;margin-bottom:2px}}
+@media(max-width:600px){.at-home h1{font-size:26px}body:not(.at-home) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body:not(.at-home) nav{width:100%;margin:0}nav button{flex:1 1 auto}}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:no-preference){.cp{transition:border-color .15s}.cp:hover{border-color:var(--gold)}}
+@media(prefers-reduced-motion:no-preference){.cp{transition:border-color .15s}.cp:hover,.home button:hover{border-color:var(--gold)}}
 </style>
 </head>
-<body>
+<body class="at-home">
 <header><div class="top">
 <h1>Compagnon <span>Hunt</span></h1>
-<nav role="tablist">
-<button role="tab" id="t-boss" aria-selected="true" data-v="boss">Boss</button>
+<nav role="tablist" hidden>
+<button role="tab" id="t-accueil" aria-selected="true" data-v="accueil">Accueil</button>
+<button role="tab" id="t-boss" aria-selected="false" data-v="boss">Boss</button>
 <button role="tab" id="t-cartes" aria-selected="false" data-v="cartes">Cartes</button>
 <button role="tab" id="t-arsenal" aria-selected="false" data-v="arsenal">Arsenal</button>
 </nav></div>
 </header>
 
 <main>
-<section id="v-boss">
+<section id="v-accueil">
+<div class="home" id="home">
+<button data-v="boss"><span class="hv" id="hBoss"></span><span class="ht"><b>Boss</b><span>Points faibles, résistances, phases et tactiques des <span id="hNb" style="display:inline"></span> boss.</span></span></button>
+<button data-v="cartes"><span class="hv hm"></span><span class="ht"><b>Cartes</b><span>Lieux, spawns, extractions, tours et établis sur des cartes zoomables.</span></span></button>
+<button data-v="arsenal"><span class="hv"><img src="img/weapon-centennial.webp" alt=""></span><span class="ht"><b>Arsenal</b><span>Armes, outils, consommables et talents, avec prix, stats et déblocages.</span></span></button>
+</div>
+</section>
+<section id="v-boss" hidden>
 <div class="quick" id="bn"></div>
 <div id="bossBody"></div>
 <div class="panel" style="margin-top:16px">
@@ -306,16 +327,22 @@ const IMG={"assassin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACA
 const ico=(id,cls)=>IMG[id]?`<span class="${cls} ic"><img src="${IMG[id]}" alt=""></span>`:`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#0e1612" stroke="#c8262f" stroke-width="3"/><g fill="#ece4d2" stroke="#ece4d2">${ICO[id]}</g></svg>`;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let st={v:"boss",map:"stillwater",type:"Tous",boss:"butcher"};
+let st={v:"accueil",map:"stillwater",type:"Tous",boss:"butcher"};
 try{Object.assign(st,JSON.parse(localStorage.getItem("hunt-comp")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("hunt-comp",JSON.stringify({map:st.map,boss:st.boss}))}catch(e){}};
 
+const VIEWS=["accueil","boss","cartes","arsenal"];
 function view(v){
 st.v=v;
+const home=v==="accueil";
+document.body.classList.toggle("at-home",home);
+$("nav").hidden=home;
 for(const b of document.querySelectorAll("nav button"))b.setAttribute("aria-selected",b.dataset.v===v);
-$("#v-cartes").hidden=v!=="cartes";$("#v-boss").hidden=v!=="boss";$("#v-arsenal").hidden=v!=="arsenal";$("#bn").hidden=v!=="boss";
-if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);
+for(const x of VIEWS)$("#v-"+x).hidden=x!==v;
 }
+/* Chaque changement de page entre dans l'historique, pour que le geste Retour ramène à l'accueil */
+function go(v){if(v===st.v)return;history.pushState(null,"","#"+v);view(v);scrollTo(0,0)}
+const hashView=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:"accueil"};
 
 function drawMap(){
 const m=MAPS.find(x=>x.id===st.map);
@@ -489,18 +516,24 @@ $("#asort").addEventListener("change",e=>{ast.sort=e.target.value;drawArsenal()}
 $("#aq").addEventListener("input",drawArsenal);
 addEventListener("claude:export",e=>e.detail.setRows("#alist",aRows().map(o=>({Nom:nm(o),"Nom anglais":o.n,Prix:o.p??"",Description:o.d||""}))));
 
-document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)view(b.dataset.v)});
+for(const x of ["nav","#home"])$(x).addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)});
 $("#maps").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.map=b.dataset.m;$("#q").value="";save();drawMap()}});
 $("#types").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.type=b.dataset.t;drawList()}});
 $("#q").addEventListener("input",drawList);
-$("#bn").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.boss=b.dataset.b;save();drawBoss();if(st.v!=="boss")view("boss");scrollTo({top:0,behavior:"smooth"})}});
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["cartes","boss","arsenal"].includes(h))view(h)});
+$("#bn").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.boss=b.dataset.b;save();drawBoss();scrollTo({top:0,behavior:"smooth"})}});
+addEventListener("hashchange",()=>{const v=hashView();if(v!==st.v){view(v);scrollTo(0,0)}});
 addEventListener("claude:export",e=>e.detail.setRows("#cps",MAPS.flatMap(m=>m.c.map(c=>({Carte:m.name,Lieu:c[0],Type:c[1],Notes:c[2]})))));
 
 if(!MAPS.some(m=>m.id===st.map))st.map="stillwater";
 if(!BOSSES.some(b=>b.id===st.boss))st.boss="butcher";
 drawMap();drawBoss();
-drawArsenal();const h=location.hash.slice(1);view(["cartes","arsenal"].includes(h)?h:"boss");
+drawArsenal();
+$("#hNb").textContent=BOSSES.length;
+$("#hBoss").innerHTML=["butcher","spider","assassin"].map(i=>ico(i,"hi")).join("");
+/* À l'ouverture : toujours l'accueil, même si l'adresse enregistrée finit par #boss. Au rechargement : on reste sur la page en cours. */
+let seen=false;try{seen=!!sessionStorage.getItem("hunt-open");sessionStorage.setItem("hunt-open","1")}catch(e){}
+if(!seen&&hashView()!=="accueil")history.replaceState(null,"","#accueil");
+view(hashView());
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
