@@ -129,7 +129,7 @@ select{font:16px "Source Sans 3",sans-serif;padding:10px;min-height:44px;border-
 .disc h3{font-size:18px;margin-bottom:6px}
 .disc p{margin:6px 0;color:var(--mute);font-size:14px}
 .disc b{color:var(--ink)}
-.home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 24px}
+.home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:8px 0 24px}
 .home button{display:flex;flex-direction:column;padding:0;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .home button:active{border-color:var(--gold)}
 .hv{display:flex;align-items:center;justify-content:center;gap:12px;height:180px;width:100%;padding:12px;background:radial-gradient(ellipse at center,#2c3f34,#0e1612 75%)}
@@ -140,6 +140,10 @@ select{font:16px "Source Sans 3",sans-serif;padding:10px;min-height:44px;border-
 .ht b{display:block;font-family:Rye,Georgia,serif;font-weight:400;font-size:26px;line-height:1.1;color:var(--gold);margin-bottom:6px}
 .ht span{display:block;line-height:1.4}
 .at-home .top{padding-bottom:12px}
+@media(max-width:1000px){.home{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.astuce+.astuce{margin-top:16px}
+.astuce h2{font-size:clamp(24px,5vw,34px)}
+.aimg{width:84px;height:84px;flex:none;object-fit:contain}
 @media(max-width:760px){.home{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:0}.hv{height:92px}.hv .hi{width:68px;height:68px}.ht{padding:10px 14px 12px}.ht b{font-size:24px;margin-bottom:2px}}
 @media(max-width:600px){.at-home h1{font-size:26px}body:not(.at-home) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body:not(.at-home) nav{width:100%;margin:0}nav button{flex:1 1 auto}}
 [hidden]{display:none!important}
@@ -154,6 +158,7 @@ select{font:16px "Source Sans 3",sans-serif;padding:10px;min-height:44px;border-
 <button role="tab" id="t-boss" aria-selected="false" data-v="boss">Boss</button>
 <button role="tab" id="t-cartes" aria-selected="false" data-v="cartes">Cartes</button>
 <button role="tab" id="t-arsenal" aria-selected="false" data-v="arsenal">Arsenal</button>
+<button role="tab" id="t-astuces" aria-selected="false" data-v="astuces">Astuces</button>
 </nav></div>
 </header>
 
@@ -163,6 +168,7 @@ select{font:16px "Source Sans 3",sans-serif;padding:10px;min-height:44px;border-
 <button data-v="boss"><span class="hv" id="hBoss"></span><span class="ht"><b>Boss</b><span>Points faibles, résistances, phases et tactiques des <span id="hNb" style="display:inline"></span> boss.</span></span></button>
 <button data-v="cartes"><span class="hv hm"></span><span class="ht"><b>Cartes</b><span>Lieux, spawns, extractions, tours et établis sur des cartes zoomables.</span></span></button>
 <button data-v="arsenal"><span class="hv"><img src="img/weapon-centennial.webp" alt=""></span><span class="ht"><b>Arsenal</b><span>Armes, outils, consommables et talents, avec prix, stats et déblocages.</span></span></button>
+<button data-v="astuces"><span class="hv"><img src="img/consumable-hive-bomb.webp" alt=""></span><span class="ht"><b>Astuces</b><span>Se débarrasser des insectes de la grenade-ruche, casser les barbelés.</span></span></button>
 </div>
 </section>
 <section id="v-boss" hidden>
@@ -254,6 +260,51 @@ select{font:16px "Source Sans 3",sans-serif;padding:10px;min-height:44px;border-
 <div class="grid agrid" id="alist"></div>
 <p class="lbl" style="margin-top:16px">Armes de base : en vente dès le rang de lignée 1 (depuis la mise à jour 1.15). Variantes : se débloquent avec l'XP de maîtrise de leur famille, gagnée en éliminant avec ces armes. L'ordre de déblocage n'est indiqué que pour les variantes citées dans les notes de mise à jour (1.15.1, 1.16.1, 2.0.2). Noms français : ceux affichés en jeu, relevés sur Bayou Index et Bayou Ledger ; 22 talents et 2 outils absents de ces sites gardent leur nom anglais. Chiffres du wiki Hunt, vérifiés sur un échantillon en décembre 2026 : ils peuvent changer à chaque patch.</p>
 </section>
+<section id="v-astuces" hidden>
+<article class="panel astuce">
+<div class="bhead"><h2>Se débarrasser des insectes de la grenade-ruche</h2><img class="aimg" src="img/consumable-hive-bomb.webp" alt=""></div>
+<p class="sub">L'essaim poursuit le chasseur le plus proche. Son poison brouille la vue et empêche de se soigner, mais l'essaim peut être détruit.</p>
+<h4>Le plus efficace</h4>
+<div class="grid">
+<div class="cp"><img class="oimg" src="img/tool-knife.webp" alt="" loading="lazy"><h3>Frappe-les au corps à corps</h3><p>Avec un couteau, enchaîne des coups légers qui tranchent : environ 3 suffisent. Avec une arme lourde ou contondante, donne plutôt un coup puissant.</p></div>
+<div class="cp"><img class="oimg" src="img/consumable-fire-bomb.webp" alt="" loading="lazy"><h3>Brûle-les</h3><p>Le feu détruit l'essaim instantanément, par exemple une grenade incendiaire ou des munitions « souffle du dragon ».</p></div>
+<div class="cp"><img class="oimg" src="img/consumable-dynamite-stick.webp" alt="" loading="lazy"><h3>Fais-les exploser</h3><p>La dynamite et les autres explosions les tuent aussi. Garde tes distances.</p></div>
+</div>
+<h4>Bon à savoir</h4>
+<ul class="t">
+<li>Mets-toi à couvert, hors de vue de l'essaim. Sans cible, il se disperse au bout de 30 secondes au plus.</li>
+<li>L'<b>injection d'antidote</b> bloque le poison pendant 10 minutes, mais les piqûres font quand même des dégâts.</li>
+<li>Avec le talent <b>Ombre</b>, les essaims de la grenade-ruche ne te prennent pas pour cible.</li>
+</ul>
+<h4>À éviter</h4>
+<ul class="t">
+<li>Les coups d'estoc (piquer avec la pointe) : ils ne font presque rien à l'essaim.</li>
+<li>Te soigner avant d'avoir détruit l'essaim : tant que le poison agit, le soin est bloqué.</li>
+</ul>
+</article>
+<article class="panel astuce">
+<div class="bhead"><h2>Casser les barbelés</h2><img class="aimg" src="img/consumable-concertina-bomb.webp" alt=""></div>
+<p class="sub">Les barbelés des grenades et des mines accordéon blessent, font saigner et ralentissent. Il faut les trancher ou les faire sauter.</p>
+<h4>Le plus efficace</h4>
+<div class="grid">
+<div class="cp"><img class="oimg" src="img/weapon-combat-axe.webp" alt="" loading="lazy"><h3>Tranche-les</h3><p>Hache de combat, machette, sabre de cavalerie ou couteau lourd. Le couteau simple marche avec ses coups légers, mais il est lent et fatigue vite.</p></div>
+<div class="cp"><img class="oimg" src="img/consumable-dynamite-stick.webp" alt="" loading="lazy"><h3>Dynamite-les</h3><p>Un seul bâton de dynamite à 18 $ dégage tout le passage. C'est le plus rapide si le bruit ne te gêne pas.</p></div>
+<div class="cp"><img class="oimg" src="img/tool-throwing-axes.webp" alt="" loading="lazy"><h3>Coupe-les à distance</h3><p>Les haches et couteaux de lancer les cassent en restant à couvert.</p></div>
+</div>
+<h4>Bon à savoir</h4>
+<ul class="t">
+<li>Les balles <b>longues</b>, <b>FMJ</b> et <b>Nitro</b> cassent les fils un par un.</li>
+<li>Les variantes d'armes <b>Talon</b> et <b>Riposte</b> ont une lame qui les coupe bien.</li>
+<li>En dernier recours, tu peux les traverser pour les casser, mais tu perds de la vie, tu saignes et tu es ralenti.</li>
+</ul>
+<h4>À éviter</h4>
+<ul class="t">
+<li>Les coups contondants ou d'estoc (marteau, poing américain, pointe) : ils ne cassent plus les fils.</li>
+<li>La <b>grenade à fragmentation</b> : elle ne détruit pas les barbelés. Des joueurs signalent la même chose pour la grenade collante.</li>
+</ul>
+</article>
+<p class="lbl" style="margin-top:16px">Sources : wiki Hunt (grenade-ruche, grenade accordéon) et retours de joueurs sur les forums Steam, de 2021 à 2023 pour le nombre de coups. Ces détails peuvent changer avec un patch.</p>
+</section>
 <aside class="disc" role="note"><h3>Avertissement</h3><p><b>Hunt: Showdown 1896</b> est un jeu développé et édité par <b>Crytek GmbH</b>, qui en détient tous les droits. Le nom du jeu, ses cartes, ses icônes, ses images et ses autres contenus appartiennent à Crytek GmbH et à leurs propriétaires respectifs.</p><p>Ce compagnon est un projet de fan <b>non officiel, gratuit et sans but commercial</b>. Il n'est ni affilié, ni approuvé, ni soutenu par Crytek. Les contenus du jeu y sont utilisés uniquement à titre informatif.</p></aside>
 <p class="foot">Infos vérifiées en décembre 2026 (Hunt: Showdown 1896, patch 2.10). Les valeurs exactes de dégâts changent d'un patch à l'autre. Sources : wikis Fextralife et wiki.gg, bloxodes, Pro Game Guides, Prima Games, gameplay.tips, guided.news. Positions des lieux, spawns, extractions, tours et établis : projet <a href="https://github.com/kvtyunya/hunt-maps">hunt-maps</a> de kvtyunya, licence MIT. Cartes du jeu, icônes des cibles et images des armes, objets et talents via huntshowdown.wiki.gg. <b>Appli de fan non officielle</b>, sans but commercial et sans lien avec Crytek. Hunt: Showdown 1896, son nom et ses images sont © Crytek GmbH.</p>
 </main>
@@ -331,7 +382,7 @@ let st={v:"accueil",map:"stillwater",type:"Tous",boss:"butcher"};
 try{Object.assign(st,JSON.parse(localStorage.getItem("hunt-comp")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("hunt-comp",JSON.stringify({map:st.map,boss:st.boss}))}catch(e){}};
 
-const VIEWS=["accueil","boss","cartes","arsenal"];
+const VIEWS=["accueil","boss","cartes","arsenal","astuces"];
 function view(v){
 st.v=v;
 const home=v==="accueil";
